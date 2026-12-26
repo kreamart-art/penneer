@@ -45,7 +45,7 @@ export function tourAfvinken(): void {
 /** De stappen. `nieuw` zet er een gouden vlaggetje bij: dat is wat er nieuw is
  *  in deze versie, en dat is voor wie de app al kent het enige interessante. */
 const STAPPEN: { key: string; art: string; artMaat?: number; nieuw?: boolean }[] = [
-  { key: "welkom", art: "/logo.png", artMaat: 132 },
+  { key: "welkom", art: "/logo-klein.webp", artMaat: 132 },
   { key: "spelen", art: "/buzzer.webp", artMaat: 150 },
   { key: "woorden", art: "/ui/letter.webp", artMaat: 130 },
   { key: "dagronde", art: `/ui/stat/vlam.webp?v=${STAT_ART}`, artMaat: 120 },

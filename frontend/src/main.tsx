@@ -8,6 +8,10 @@ import { initPwa } from "./pwa/install";
 import { armViewportHealer } from "./pwa/viewportFix";
 import "./index.css";
 
+// Android krijgt de lichte weergave (zie onderaan index.css). Voor de eerste
+// render, zodat een trage telefoon de zware versie nooit hoeft te tekenen.
+if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("licht");
+
 initPwa();
 armViewportHealer();
 

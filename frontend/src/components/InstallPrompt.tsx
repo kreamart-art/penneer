@@ -4,11 +4,12 @@
 // a Chrome-on-iOS variant (three dots > Delen) and an in-app-webview notice.
 // Dismiss once = never auto-shown again; installing stays available in
 // Settings. Preview any variant with ?installdemo=ios|chromeios|inapp|android.
+import { useEffect, useState } from "react";
 import { Download, MoreHorizontal, Share, SquarePlus, Link as LinkIcon } from "lucide-react";
 import { CloseIcon } from "./CloseIcon";
 import { Logo } from "./Logo";
 import { Button } from "./Button";
-import { promptInstall } from "../pwa/install";
+import { canInstall, onInstallChange, promptInstall } from "../pwa/install";
 import { useT } from "../i18n/i18n";
 import { colors, font, withAlpha } from "../theme/tokens";
 
@@ -142,6 +143,12 @@ function StepRow({ n, text }: { n: number; text: string }) {
 export function InstallPrompt({ variant, onClose }: { variant: InstallVariant; onClose: () => void }) {
   const { t } = useT();
 
+  // Biedt de browser het installatievenster aan? Zo niet (Samsung Internet, een
+  // link vanuit Instagram, of net een keer weggetikt), dan deed de knop niets.
+  // Dan hoort er uitleg te staan in plaats van een dode knop.
+  const [kan, setKan] = useState(canInstall);
+  useEffect(() => onInstallChange(() => setKan(canInstall())), []);
+
   const dismiss = () => {
     markSeen();
     onClose();
@@ -219,7 +226,11 @@ export function InstallPrompt({ variant, onClose }: { variant: InstallVariant; o
           </div>
         )}
 
-        {variant === "android" && (
+        {variant === "android" && !kan && (
+          <p style={{ margin: 0, fontFamily: font.ui, fontSize: 13.5, lineHeight: 1.55, color: colors.orange, textAlign: "left" }}>{t("installAndroidHint")}</p>
+        )}
+
+        {variant === "android" && kan && (
           <Button variant="gold" full onClick={install}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
               <Download size={18} /> {t("installApp")}

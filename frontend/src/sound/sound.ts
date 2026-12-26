@@ -170,7 +170,9 @@ let decoded = false;
 async function decodeAll() {
   if (decoded) return;
   decoded = true;
-  await Promise.all(Object.entries(FILES).map(([name, file]) => decodeOne(name, file)));
+  // Een voor een en niet alles tegelijk: dertig bestanden ineens ophalen en
+  // uitpakken laat een trage telefoon haperen net als het hoofdscherm opbouwt.
+  for (const [name, file] of Object.entries(FILES)) await decodeOne(name, file);
 }
 
 function playBuffer(name: string): boolean {

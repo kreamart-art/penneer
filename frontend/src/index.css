@@ -1790,3 +1790,20 @@ body.ketenspel::after {
 }
 .duel-paar-gloed { animation: duel-paar-gloed .5s ease-out .25s both; }
 @media (prefers-reduced-motion: reduce) { .duel-paar-gloed { animation: none; } }
+
+/* ---------- LICHTE WEERGAVE (Android) ----------
+   Het hoofdscherm had zestig eindeloze sfeeranimaties en een paar vervaagde
+   lagen. Op een trage Android hield dat de processor ook in rust bezig, precies
+   terwijl de app moest laden. Alleen decor gaat hier stil; alles wat het spel
+   zelf laat bewegen (rad, klok, onthulling, popups) blijft zoals het is.
+   De klasse komt uit main.tsx. */
+.licht *, .licht *::before, .licht *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.licht .letter-drift, .licht .hero-particle, .licht .shimmer-bar, .licht .twinkle, .licht .kern-veeg { display: none !important; }
+.licht .hero-rays, .licht .breath-glow, .licht .kern-adem, .licht .avatar-glow,
+.licht .kader-loop, .licht [style*="kader-loop"], .licht [style*="breath-glow"],
+.licht .panel-neon::before { animation: none !important; }
+/* De translate stond in de keyframes, dus die moet hier terug. */
+.licht .ray-breathe { animation: none !important; transform: translate(-50%, -50%); }
